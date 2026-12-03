@@ -1,0 +1,5 @@
+{
+  "model": "Part 4: Random Forest + Class weights",
+  "threshold": 0.4025,
+  "alert_cost": 10.0
+}
