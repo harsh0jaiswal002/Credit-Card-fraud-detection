@@ -12,9 +12,9 @@ business costs instead of the default 0.5, explains each alert, and ships as a s
 1. **Data prep** - remove duplicates, build `Amount_log` and `Hour`, split by time (60/20/20), scale using train only.
 2. **Baselines** - Logistic Regression and Random Forest, judged with PR-AUC, not accuracy.
 3. **Imbalance** - class weights vs undersampling vs SMOTE (SMOTE written from scratch in `src/resampling.py`).
-4. **Better models** - XGBoost, and Isolation Forest for unlabeled anomaly detection.
+4. **Better models** - XGBoost and Isolation Forest for unlabeled anomaly detection.
 5. **Cost-based threshold** - minimise (missed fraud amounts + cost per alert) on validation, then one final test.
-6. **Explainability** - per-transaction and global explanations (SHAP for tree models, exact by-hand for linear).
+6. **Explainability** - per-transaction and global explanations (SHAP for tree models, exact by hand for linear).
 7. **App** - upload transactions, get fraud chance, decision, reasons, and a what-if tool.
 
 ## Run it
@@ -41,13 +41,13 @@ Fill these in from your own run (see `reports/`):
 | Validation PR-AUC | |
 | Test PR-AUC | |
 | Chosen threshold | |
-| Test: frauds caught / missed / false alarms | |
+| Test: frauds caught/missed / false alarms | |
 | Estimated money saved vs no model | |
 | Speed per transaction (ms) | |
 
 ## Limitations
 - Features V1-V28 are anonymised (PCA), so explanations name columns, not real-world reasons.
-- Only 2 days of data and a few hundred frauds: scores are noisy and drift cannot be tested.
+- Only 2 days of data and a few hundred frauds: scores are noisy, and drift cannot be tested.
 - The alert cost (`ALERT_COST` in `src/config.py`) is an assumption, not bank data.
 - The app is a prototype: no authentication, no live data, no retraining.
 
